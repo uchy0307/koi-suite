@@ -1,0 +1,9 @@
+// KOI access code hashes (SHA-256)
+// codes: KOI-001, KOI-002, KOI-003, KOI-004, KOI-005
+export const codeHashes = [
+  "b76a868ce8ec2b8db7b336d33cae610355d2053439e544ee3628230a1a3579b3",
+  "192e811f969773ef6ecbeaf3b341c13a50b1a8fb728ded879e90bf0457ce7111",
+  "953e1841b610fec95ce9e321b6d9f05fb1e052d90eb9b4107c78dabdefeef7a6",
+  "2b2de624e26c4a5b23c9a7413d3d280774bf35a52b561e4c4aa0a7cbea35199f",
+  "3cb21938108cf3143029f62ba71420073e28170cc5cdf37df88857dfbcb101ef"
+];
