@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { appIndex } from './appIndex.js';
 import Page000 from './pages/Page000.jsx';
 import Page001 from './pages/Page001.jsx';
@@ -202,47 +202,368 @@ import Page198 from './pages/Page198.jsx';
 import Page199 from './pages/Page199.jsx';
 import Page200 from './pages/Page200.jsx';
 
-const PAGES = [Page000, Page001, Page002, Page003, Page004, Page005, Page006, Page007, Page008, Page009, Page010, Page011, Page012, Page013, Page014, Page015, Page016, Page017, Page018, Page019, Page020, Page021, Page022, Page023, Page024, Page025, Page026, Page027, Page028, Page029, Page030, Page031, Page032, Page033, Page034, Page035, Page036, Page037, Page038, Page039, Page040, Page041, Page042, Page043, Page044, Page045, Page046, Page047, Page048, Page049, Page050, Page051, Page052, Page053, Page054, Page055, Page056, Page057, Page058, Page059, Page060, Page061, Page062, Page063, Page064, Page065, Page066, Page067, Page068, Page069, Page070, Page071, Page072, Page073, Page074, Page075, Page076, Page077, Page078, Page079, Page080, Page081, Page082, Page083, Page084, Page085, Page086, Page087, Page088, Page089, Page090, Page091, Page092, Page093, Page094, Page095, Page096, Page097, Page098, Page099, Page100, Page101, Page102, Page103, Page104, Page105, Page106, Page107, Page108, Page109, Page110, Page111, Page112, Page113, Page114, Page115, Page116, Page117, Page118, Page119, Page120, Page121, Page122, Page123, Page124, Page125, Page126, Page127, Page128, Page129, Page130, Page131, Page132, Page133, Page134, Page135, Page136, Page137, Page138, Page139, Page140, Page141, Page142, Page143, Page144, Page145, Page146, Page147, Page148, Page149, Page150, Page151, Page152, Page153, Page154, Page155, Page156, Page157, Page158, Page159, Page160, Page161, Page162, Page163, Page164, Page165, Page166, Page167, Page168, Page169, Page170, Page171, Page172, Page173, Page174, Page175, Page176, Page177, Page178, Page179, Page180, Page181, Page182, Page183, Page184, Page185, Page186, Page187, Page188, Page189, Page190, Page191, Page192, Page193, Page194, Page195, Page196, Page197, Page198, Page199, Page200];
+function renderPage(id) {
+  switch (id) {
+    case 0: return <Page000 />;
+    case 1: return <Page001 />;
+    case 2: return <Page002 />;
+    case 3: return <Page003 />;
+    case 4: return <Page004 />;
+    case 5: return <Page005 />;
+    case 6: return <Page006 />;
+    case 7: return <Page007 />;
+    case 8: return <Page008 />;
+    case 9: return <Page009 />;
+    case 10: return <Page010 />;
+    case 11: return <Page011 />;
+    case 12: return <Page012 />;
+    case 13: return <Page013 />;
+    case 14: return <Page014 />;
+    case 15: return <Page015 />;
+    case 16: return <Page016 />;
+    case 17: return <Page017 />;
+    case 18: return <Page018 />;
+    case 19: return <Page019 />;
+    case 20: return <Page020 />;
+    case 21: return <Page021 />;
+    case 22: return <Page022 />;
+    case 23: return <Page023 />;
+    case 24: return <Page024 />;
+    case 25: return <Page025 />;
+    case 26: return <Page026 />;
+    case 27: return <Page027 />;
+    case 28: return <Page028 />;
+    case 29: return <Page029 />;
+    case 30: return <Page030 />;
+    case 31: return <Page031 />;
+    case 32: return <Page032 />;
+    case 33: return <Page033 />;
+    case 34: return <Page034 />;
+    case 35: return <Page035 />;
+    case 36: return <Page036 />;
+    case 37: return <Page037 />;
+    case 38: return <Page038 />;
+    case 39: return <Page039 />;
+    case 40: return <Page040 />;
+    case 41: return <Page041 />;
+    case 42: return <Page042 />;
+    case 43: return <Page043 />;
+    case 44: return <Page044 />;
+    case 45: return <Page045 />;
+    case 46: return <Page046 />;
+    case 47: return <Page047 />;
+    case 48: return <Page048 />;
+    case 49: return <Page049 />;
+    case 50: return <Page050 />;
+    case 51: return <Page051 />;
+    case 52: return <Page052 />;
+    case 53: return <Page053 />;
+    case 54: return <Page054 />;
+    case 55: return <Page055 />;
+    case 56: return <Page056 />;
+    case 57: return <Page057 />;
+    case 58: return <Page058 />;
+    case 59: return <Page059 />;
+    case 60: return <Page060 />;
+    case 61: return <Page061 />;
+    case 62: return <Page062 />;
+    case 63: return <Page063 />;
+    case 64: return <Page064 />;
+    case 65: return <Page065 />;
+    case 66: return <Page066 />;
+    case 67: return <Page067 />;
+    case 68: return <Page068 />;
+    case 69: return <Page069 />;
+    case 70: return <Page070 />;
+    case 71: return <Page071 />;
+    case 72: return <Page072 />;
+    case 73: return <Page073 />;
+    case 74: return <Page074 />;
+    case 75: return <Page075 />;
+    case 76: return <Page076 />;
+    case 77: return <Page077 />;
+    case 78: return <Page078 />;
+    case 79: return <Page079 />;
+    case 80: return <Page080 />;
+    case 81: return <Page081 />;
+    case 82: return <Page082 />;
+    case 83: return <Page083 />;
+    case 84: return <Page084 />;
+    case 85: return <Page085 />;
+    case 86: return <Page086 />;
+    case 87: return <Page087 />;
+    case 88: return <Page088 />;
+    case 89: return <Page089 />;
+    case 90: return <Page090 />;
+    case 91: return <Page091 />;
+    case 92: return <Page092 />;
+    case 93: return <Page093 />;
+    case 94: return <Page094 />;
+    case 95: return <Page095 />;
+    case 96: return <Page096 />;
+    case 97: return <Page097 />;
+    case 98: return <Page098 />;
+    case 99: return <Page099 />;
+    case 100: return <Page100 />;
+    case 101: return <Page101 />;
+    case 102: return <Page102 />;
+    case 103: return <Page103 />;
+    case 104: return <Page104 />;
+    case 105: return <Page105 />;
+    case 106: return <Page106 />;
+    case 107: return <Page107 />;
+    case 108: return <Page108 />;
+    case 109: return <Page109 />;
+    case 110: return <Page110 />;
+    case 111: return <Page111 />;
+    case 112: return <Page112 />;
+    case 113: return <Page113 />;
+    case 114: return <Page114 />;
+    case 115: return <Page115 />;
+    case 116: return <Page116 />;
+    case 117: return <Page117 />;
+    case 118: return <Page118 />;
+    case 119: return <Page119 />;
+    case 120: return <Page120 />;
+    case 121: return <Page121 />;
+    case 122: return <Page122 />;
+    case 123: return <Page123 />;
+    case 124: return <Page124 />;
+    case 125: return <Page125 />;
+    case 126: return <Page126 />;
+    case 127: return <Page127 />;
+    case 128: return <Page128 />;
+    case 129: return <Page129 />;
+    case 130: return <Page130 />;
+    case 131: return <Page131 />;
+    case 132: return <Page132 />;
+    case 133: return <Page133 />;
+    case 134: return <Page134 />;
+    case 135: return <Page135 />;
+    case 136: return <Page136 />;
+    case 137: return <Page137 />;
+    case 138: return <Page138 />;
+    case 139: return <Page139 />;
+    case 140: return <Page140 />;
+    case 141: return <Page141 />;
+    case 142: return <Page142 />;
+    case 143: return <Page143 />;
+    case 144: return <Page144 />;
+    case 145: return <Page145 />;
+    case 146: return <Page146 />;
+    case 147: return <Page147 />;
+    case 148: return <Page148 />;
+    case 149: return <Page149 />;
+    case 150: return <Page150 />;
+    case 151: return <Page151 />;
+    case 152: return <Page152 />;
+    case 153: return <Page153 />;
+    case 154: return <Page154 />;
+    case 155: return <Page155 />;
+    case 156: return <Page156 />;
+    case 157: return <Page157 />;
+    case 158: return <Page158 />;
+    case 159: return <Page159 />;
+    case 160: return <Page160 />;
+    case 161: return <Page161 />;
+    case 162: return <Page162 />;
+    case 163: return <Page163 />;
+    case 164: return <Page164 />;
+    case 165: return <Page165 />;
+    case 166: return <Page166 />;
+    case 167: return <Page167 />;
+    case 168: return <Page168 />;
+    case 169: return <Page169 />;
+    case 170: return <Page170 />;
+    case 171: return <Page171 />;
+    case 172: return <Page172 />;
+    case 173: return <Page173 />;
+    case 174: return <Page174 />;
+    case 175: return <Page175 />;
+    case 176: return <Page176 />;
+    case 177: return <Page177 />;
+    case 178: return <Page178 />;
+    case 179: return <Page179 />;
+    case 180: return <Page180 />;
+    case 181: return <Page181 />;
+    case 182: return <Page182 />;
+    case 183: return <Page183 />;
+    case 184: return <Page184 />;
+    case 185: return <Page185 />;
+    case 186: return <Page186 />;
+    case 187: return <Page187 />;
+    case 188: return <Page188 />;
+    case 189: return <Page189 />;
+    case 190: return <Page190 />;
+    case 191: return <Page191 />;
+    case 192: return <Page192 />;
+    case 193: return <Page193 />;
+    case 194: return <Page194 />;
+    case 195: return <Page195 />;
+    case 196: return <Page196 />;
+    case 197: return <Page197 />;
+    case 198: return <Page198 />;
+    case 199: return <Page199 />;
+    case 200: return <Page200 />;
+    default: return <Page000 />;
+  }
+}
 
-export default function App() {
-  const [idx, setIdx] = useState(0);
-  const [filter, setFilter] = useState('');
-  const list = appIndex.filter(e => !filter || (e.title || '').includes(filter));
-  const Cur = PAGES[idx] || PAGES[0];
+
+const PHASES = ["index","出会い","関係構築","葛藤","別れ","再生"];
+
+function Sidebar({ items, selected, onSelect, isMaster, unlocked }) {
+  const [q, setQ] = useState('');
+  const [phaseFilter, setPhaseFilter] = useState('all');
+
+  const filtered = useMemo(() => {
+    const ql = q.trim().toLowerCase();
+    return items.filter(e => {
+      if (e.id === 0) return true; // always show index in list
+      if (phaseFilter !== 'all' && e.category && e.category.phase !== phaseFilter) return false;
+      if (!ql) return true;
+      const hay = (e.title + ' ' + (e.rawTitle || '') + ' ' +
+        (e.category ? Object.values(e.category).join(' ') : '')).toLowerCase();
+      return hay.includes(ql);
+    });
+  }, [items, q, phaseFilter]);
+
+  const accessible = (id) => isMaster || unlocked.has(String(id)) || (id === 0 && (unlocked.has('index') || isMaster));
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh' }}>
-      <aside style={{ width: 260, background: '#1e293b', padding: 12, overflowY: 'auto', maxHeight: '100vh' }}>
-        <h2 style={{ fontSize: 16, margin: '4px 8px 12px' }}>KOI</h2>
-        <input
-          value={filter}
-          onChange={e => setFilter(e.target.value)}
-          placeholder="search…"
-          style={{ width: '100%', boxSizing: 'border-box', padding: 8, marginBottom: 8, borderRadius: 6, border: '1px solid #334155', background: '#0f172a', color: '#e2e8f0' }}
-        />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          {list.map(e => (
-            <button
-              key={e.id}
-              onClick={() => setIdx(e.id)}
-              style={{
-                textAlign: 'left',
-                padding: '6px 8px',
-                borderRadius: 6,
-                background: idx === e.id ? '#334155' : 'transparent',
-                color: '#e2e8f0',
-                border: 0,
-                cursor: 'pointer',
-                fontSize: 12
-              }}
-            >
-              {String(e.id).padStart(3, '0')}. {e.title}
-            </button>
-          ))}
+    <aside style={{
+      width: 300, background: '#0b1220', borderRight: '1px solid #1e293b',
+      padding: 12, height: '100vh', overflowY: 'auto', boxSizing: 'border-box',
+      position: 'sticky', top: 0,
+    }}>
+      <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>koi-suite</div>
+      <input
+        value={q}
+        onChange={e => setQ(e.target.value)}
+        placeholder="検索 (タイトル・カテゴリ)"
+        style={{
+          width: '100%', padding: 8, fontSize: 13, borderRadius: 6,
+          border: '1px solid #334155', background: '#0f172a', color: '#e2e8f0',
+          boxSizing: 'border-box', marginBottom: 8,
+        }}
+      />
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 10 }}>
+        {['all', ...PHASES.slice(1)].map(p => (
+          <button key={p} onClick={() => setPhaseFilter(p)} style={{
+            padding: '4px 8px', fontSize: 11, borderRadius: 4,
+            border: '1px solid #334155',
+            background: phaseFilter === p ? '#3b82f6' : '#0f172a',
+            color: '#e2e8f0', cursor: 'pointer',
+          }}>{p === 'all' ? 'all' : p}</button>
+        ))}
+      </div>
+      <ul style={{ listStyle: 'none', margin: 0, padding: 0, fontSize: 13 }}>
+        {filtered.map(e => {
+          const ok = accessible(e.id);
+          const sel = selected === e.id;
+          return (
+            <li key={e.id} style={{ marginBottom: 2 }}>
+              <button
+                onClick={() => ok && onSelect(e.id)}
+                disabled={!ok}
+                title={ok ? e.title : '未解錠'}
+                style={{
+                  width: '100%', textAlign: 'left',
+                  padding: '6px 8px', borderRadius: 4, border: 0,
+                  background: sel ? '#1e3a8a' : 'transparent',
+                  color: ok ? '#e2e8f0' : '#475569',
+                  cursor: ok ? 'pointer' : 'not-allowed',
+                  fontSize: 12, lineHeight: 1.45,
+                }}
+              >
+                {!ok && <span style={{ marginRight: 4 }}>🔒</span>}
+                <span style={{ opacity: 0.6, marginRight: 6 }}>{String(e.id).padStart(3, '0')}</span>
+                {e.title.replace(/^KOI-\d{3}\s/, '')}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </aside>
+  );
+}
+
+function MobileNav({ items, selected, onSelect, isMaster, unlocked, open, setOpen }) {
+  return (
+    <>
+      <button
+        onClick={() => setOpen(true)}
+        style={{
+          position: 'fixed', top: 8, left: 8, zIndex: 50,
+          padding: '6px 10px', borderRadius: 6, border: '1px solid #334155',
+          background: '#0f172a', color: '#e2e8f0', fontSize: 14, cursor: 'pointer',
+        }}
+      >☰</button>
+      {open && (
+        <div
+          onClick={() => setOpen(false)}
+          style={{
+            position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 60,
+          }}
+        >
+          <div onClick={e => e.stopPropagation()} style={{ width: 300, height: '100vh' }}>
+            <Sidebar items={items} selected={selected}
+              onSelect={(id) => { onSelect(id); setOpen(false); }}
+              isMaster={isMaster} unlocked={unlocked} />
+          </div>
         </div>
-      </aside>
-      <main style={{ flex: 1, padding: 24, overflowY: 'auto', maxHeight: '100vh' }}>
-        <Cur />
+      )}
+    </>
+  );
+}
+
+export default function App({ unlocked = new Set(), isMaster = false, onAddCode }) {
+  const [selected, setSelected] = useState(0);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const accessible = isMaster || unlocked.has(String(selected)) || (selected === 0 && (unlocked.has('index') || isMaster));
+
+  const isMobile = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
+
+  return (
+    <div style={{ display: 'flex', minHeight: '100vh', background: '#0f172a', color: '#e2e8f0' }}>
+      {!isMobile && (
+        <Sidebar items={appIndex} selected={selected} onSelect={setSelected}
+          isMaster={isMaster} unlocked={unlocked} />
+      )}
+      {isMobile && (
+        <MobileNav items={appIndex} selected={selected} onSelect={setSelected}
+          isMaster={isMaster} unlocked={unlocked} open={mobileOpen} setOpen={setMobileOpen} />
+      )}
+
+      <main style={{ flex: 1, padding: 24, paddingTop: isMobile ? 56 : 24, overflow: 'auto' }}>
+        <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex',
+                      justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+          <div style={{ fontSize: 12, opacity: 0.5 }}>
+            {isMaster ? 'マスター解錠中: 全200ページ閲覧可' :
+             `解錠中: ${[...unlocked].filter(x => x !== 'index').length} ページ${unlocked.has('index') ? ' + 目次' : ''}`}
+          </div>
+          <button onClick={onAddCode} style={{
+            padding: '4px 10px', borderRadius: 6, border: '1px solid #334155',
+            background: '#0f172a', color: '#94a3b8', cursor: 'pointer', fontSize: 11,
+          }}>＋ コード追加</button>
+        </div>
+
+        {accessible
+          ? renderPage(selected)
+          : (
+            <div style={{ maxWidth: 720, margin: '0 auto', padding: 32, textAlign: 'center', opacity: 0.7 }}>
+              <h2 style={{ fontSize: 20, marginBottom: 12 }}>このページはまだロックされています</h2>
+              <p style={{ fontSize: 13 }}>
+                対応する KOI-XXX-XXXX の個別コード、または KOI-MASTER-XXXXXX のマスターコードを入力してください。
+              </p>
+              <button onClick={onAddCode} style={{
+                marginTop: 16, padding: '10px 16px', borderRadius: 8, border: 0,
+                background: '#3b82f6', color: '#fff', cursor: 'pointer', fontSize: 14,
+              }}>コード入力に戻る</button>
+            </div>
+          )
+        }
       </main>
     </div>
   );

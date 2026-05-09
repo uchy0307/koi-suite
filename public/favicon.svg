@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <path d="M32 50 C 12 36, 14 18, 24 18 C 28 18, 32 21, 32 25 C 32 21, 36 18, 40 18 C 50 18, 52 36, 32 50 Z" fill="#f87171" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="32" y="60" text-anchor="middle" font-family="system-ui" font-size="9" fill="#cbd5e1">KOI</text>
+</svg>
