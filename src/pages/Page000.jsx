@@ -20,42 +20,63 @@ export default function Page000() {
   const phasesToShow = phase === 'all' ? PHASES : [phase];
 
   return (
-    <article style={{ maxWidth: 820, margin: '0 auto' }}>
-      <h1 style={{ fontSize: 28, marginBottom: 8 }}>KOI 恋愛インデックス</h1>
-      <p style={{ opacity: 0.7, marginBottom: 16, fontSize: 13, lineHeight: 1.7 }}>
-        全 {appIndex.length - 1} ページ。出会い → 関係構築 → 葛藤 → 別れ → 再生 の5フェーズで構成。
-        左の一覧から選択するか、下のフェーズタブから絞り込んでください。
+    <article style={{ maxWidth: 820, margin: '0 auto', color: 'var(--text)' }}>
+      <div style={{ fontSize: 11, letterSpacing: 1.5, color: 'var(--accent)', fontWeight: 700 }}>
+        KOI-000 · INDEX
+      </div>
+      <h1 style={{ fontSize: 28, margin: '6px 0 10px', color: 'var(--text)', fontWeight: 700 }}>
+        恋のためのワーク 200 — 目次
+      </h1>
+      <p style={{ color: 'var(--text-soft)', marginBottom: 20, fontSize: 14, lineHeight: 1.85 }}>
+        全 {appIndex.length - 1} ページ。<strong>出会い → 関係構築 → 葛藤 → 別れ → 再生</strong> の5フェーズで構成しています。
+        左の一覧から選ぶか、下のタブで絞り込んでください。
       </p>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 18 }}>
-        {['all', ...PHASES].map(p => (
-          <button key={p} onClick={() => setPhase(p)} style={{
-            padding: '6px 12px', fontSize: 13, borderRadius: 6,
-            border: '1px solid #334155',
-            background: phase === p ? '#3b82f6' : '#0f172a',
-            color: '#e2e8f0', cursor: 'pointer',
-          }}>{p === 'all' ? ('すべて (' + (appIndex.length - 1) + ')') : (p + ' (' + groups[p].length + ')')}</button>
-        ))}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 22 }}>
+        {['all', ...PHASES].map(p => {
+          const on = phase === p;
+          return (
+            <button key={p} onClick={() => setPhase(p)} style={{
+              padding: '7px 14px', fontSize: 12.5, borderRadius: 8,
+              border: '1px solid var(--accent)',
+              background: on ? 'var(--accent)' : 'var(--accent-soft)',
+              color: on ? '#fff' : 'var(--accent)',
+              cursor: 'pointer', fontWeight: 700,
+            }}>{p === 'all' ? ('すべて (' + (appIndex.length - 1) + ')') : (p + ' (' + groups[p].length + ')')}</button>
+          );
+        })}
       </div>
 
       {phasesToShow.map(p => (
-        <section key={p} style={{ marginBottom: 28 }}>
-          <h2 style={{ fontSize: 18, marginBottom: 10, paddingBottom: 6, borderBottom: '1px solid #1e293b' }}>
-            {p} <span style={{ fontSize: 12, opacity: 0.5 }}>({groups[p].length})</span>
+        <section key={p} style={{ marginBottom: 32 }}>
+          <h2 style={{
+            fontSize: 17, marginBottom: 12, paddingBottom: 6,
+            borderBottom: '2px solid var(--accent-soft)',
+            color: 'var(--accent-strong)', fontWeight: 700,
+          }}>
+            {p}
+            <span style={{ fontSize: 12, color: 'var(--muted)', marginLeft: 8, fontWeight: 400 }}>
+              ({groups[p].length}件)
+            </span>
           </h2>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
             {groups[p].map(e => (
               <li key={e.id} style={{
-                padding: '8px 10px', marginBottom: 4, background: '#0b1220',
-                border: '1px solid #1e293b', borderRadius: 6,
-                display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap',
+                padding: '10px 14px', marginBottom: 6, background: 'var(--card)',
+                borderRadius: 10,
+                display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap',
               }}>
-                <span style={{ opacity: 0.5, fontSize: 12, fontFamily: 'ui-monospace, monospace' }}>
+                <span style={{
+                  color: 'var(--accent)', fontSize: 11.5,
+                  fontFamily: 'ui-monospace, monospace', fontWeight: 700,
+                }}>
                   {String(e.id).padStart(3, '0')}
                 </span>
-                <span style={{ flex: 1, fontSize: 14 }}>{e.rawTitle || e.title}</span>
+                <span style={{ flex: 1, fontSize: 14, color: 'var(--text)' }}>
+                  {e.rawTitle || e.title}
+                </span>
                 {e.category && (
-                  <span style={{ fontSize: 11, opacity: 0.6 }}>
+                  <span style={{ fontSize: 11, color: 'var(--muted)' }}>
                     {e.category.subject} · {e.category.layer} · {e.category.stance}
                   </span>
                 )}
@@ -65,8 +86,13 @@ export default function Page000() {
         </section>
       ))}
 
-      <p style={{ marginTop: 24, fontSize: 12, opacity: 0.5, lineHeight: 1.7 }}>
-        各ページには、リード文 / 4階層カテゴリ / 6軸レーダーチャート / 10問ラリー / 4部構成本文 / δ分析プロンプト / まとめ が含まれます。
+      <p style={{
+        marginTop: 24, fontSize: 12, color: 'var(--muted)', lineHeight: 1.8,
+        padding: '14px 16px', background: 'var(--card)', borderRadius: 10,
+      }}>
+        各ページの構成: <b>リード文</b> → <b>4階層カテゴリ</b> → <b>6軸レーダー</b> → <b>10問ラリー</b> →
+        <b>4部構成の本文</b> → <b>δ分析プロンプト</b> → <b>まとめ</b>。
+        プロンプトをコピーすれば、お手元の ChatGPT / Claude / Gemini にそのまま貼って読み解けます。
       </p>
     </article>
   );

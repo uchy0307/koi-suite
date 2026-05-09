@@ -13,66 +13,66 @@ export const appIndex = [
   },
   {
     "id": 1,
-    "title": "KOI-001 一目の感覚を疑わずに観察する",
-    "rawTitle": "一目の感覚を疑わずに観察する",
+    "title": "KOI-001 出会いの瞬間に、わたしは何を見ているのか",
+    "rawTitle": "出会いの瞬間に、わたしは何を見ているのか",
     "code": "KOI-001",
     "category": {
       "phase": "出会い",
-      "subject": "自分軸",
-      "layer": "心理",
-      "stance": "受容"
+      "subject": "自分",
+      "layer": "感受性",
+      "stance": "ひらく"
     },
     "stub": false
   },
   {
     "id": 2,
-    "title": "KOI-002 好きになる怖さを言語化する",
-    "rawTitle": "好きになる怖さを言語化する",
+    "title": "KOI-002 関係を深める、対話のリズム",
+    "rawTitle": "関係を深める、対話のリズム",
     "code": "KOI-002",
     "category": {
-      "phase": "出会い",
-      "subject": "自分軸",
-      "layer": "心理",
-      "stance": "対峙"
+      "phase": "関係構築",
+      "subject": "ふたり",
+      "layer": "コミュニケーション",
+      "stance": "重ねる"
     },
     "stub": false
   },
   {
     "id": 3,
-    "title": "KOI-003 出会いに開いていられる平日を設計する",
-    "rawTitle": "出会いに開いていられる平日を設計する",
+    "title": "KOI-003 葛藤が起きたときの、ちょうどいい距離感",
+    "rawTitle": "葛藤が起きたときの、ちょうどいい距離感",
     "code": "KOI-003",
     "category": {
-      "phase": "出会い",
-      "subject": "自分軸",
-      "layer": "価値観",
-      "stance": "継続"
+      "phase": "葛藤",
+      "subject": "ふたり",
+      "layer": "感情と境界",
+      "stance": "ととのえる"
     },
     "stub": false
   },
   {
     "id": 4,
-    "title": "KOI-004 ひとりで行く場所を一つ増やす",
-    "rawTitle": "ひとりで行く場所を一つ増やす",
+    "title": "KOI-004 別れの過程で、自分のために必要な手順",
+    "rawTitle": "別れの過程で、自分のために必要な手順",
     "code": "KOI-004",
     "category": {
-      "phase": "出会い",
-      "subject": "自分軸",
-      "layer": "行動",
-      "stance": "対峙"
+      "phase": "別れ",
+      "subject": "自分",
+      "layer": "感情と意思決定",
+      "stance": "区切る"
     },
     "stub": false
   },
   {
     "id": 5,
-    "title": "KOI-005 理想像を一度白紙に戻す",
-    "rawTitle": "理想像を一度白紙に戻す",
+    "title": "KOI-005 次の関係に向けた、自分のための整え直し",
+    "rawTitle": "次の関係に向けた、自分のための整え直し",
     "code": "KOI-005",
     "category": {
-      "phase": "出会い",
-      "subject": "自分軸",
-      "layer": "価値観",
-      "stance": "再構築"
+      "phase": "再生",
+      "subject": "自分",
+      "layer": "自己理解",
+      "stance": "ひらきなおす"
     },
     "stub": false
   },
@@ -2606,8 +2606,8 @@ export const appIndex = [
     "category": {
       "phase": "再生",
       "subject": "環境軸",
-      "layer": "行動",
-      "stance": "対峙"
+      "layer": "感情",
+      "stance": "継続"
     },
     "stub": false
   }

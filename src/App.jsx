@@ -419,7 +419,7 @@ function Sidebar({ items, selected, onSelect, isMaster, unlocked }) {
   const filtered = useMemo(() => {
     const ql = q.trim().toLowerCase();
     return items.filter(e => {
-      if (e.id === 0) return true; // always show index in list
+      if (e.id === 0) return true;
       if (phaseFilter !== 'all' && e.category && e.category.phase !== phaseFilter) return false;
       if (!ql) return true;
       const hay = (e.title + ' ' + (e.rawTitle || '') + ' ' +
@@ -432,52 +432,60 @@ function Sidebar({ items, selected, onSelect, isMaster, unlocked }) {
 
   return (
     <aside style={{
-      width: 300, background: '#0b1220', borderRight: '1px solid #1e293b',
-      padding: 12, height: '100vh', overflowY: 'auto', boxSizing: 'border-box',
+      width: 280, background: 'var(--card)', borderRight: '1px solid var(--line)',
+      padding: 14, height: '100vh', overflowY: 'auto', boxSizing: 'border-box',
       position: 'sticky', top: 0,
     }}>
-      <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>koi-suite</div>
+      <div style={{ fontSize: 11, letterSpacing: 2, color: 'var(--accent)', marginBottom: 4 }}>KOI-SUITE</div>
+      <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 14, color: 'var(--text)' }}>恋のためのワーク</div>
       <input
         value={q}
         onChange={e => setQ(e.target.value)}
-        placeholder="検索 (タイトル・カテゴリ)"
+        placeholder="タイトル・カテゴリで検索"
         style={{
-          width: '100%', padding: 8, fontSize: 13, borderRadius: 6,
-          border: '1px solid #334155', background: '#0f172a', color: '#e2e8f0',
-          boxSizing: 'border-box', marginBottom: 8,
+          width: '100%', padding: '9px 12px', fontSize: 13, borderRadius: 8,
+          border: '1px solid var(--line)', background: '#fff', color: 'var(--text)',
+          boxSizing: 'border-box', marginBottom: 8, outline: 'none',
         }}
       />
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 10 }}>
-        {['all', ...PHASES.slice(1)].map(p => (
-          <button key={p} onClick={() => setPhaseFilter(p)} style={{
-            padding: '4px 8px', fontSize: 11, borderRadius: 4,
-            border: '1px solid #334155',
-            background: phaseFilter === p ? '#3b82f6' : '#0f172a',
-            color: '#e2e8f0', cursor: 'pointer',
-          }}>{p === 'all' ? 'all' : p}</button>
-        ))}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 12 }}>
+        {['all', ...PHASES.slice(1)].map(p => {
+          const on = phaseFilter === p;
+          return (
+            <button key={p} onClick={() => setPhaseFilter(p)} style={{
+              padding: '4px 9px', fontSize: 11, borderRadius: 6,
+              border: '1px solid var(--accent)',
+              background: on ? 'var(--accent)' : 'var(--accent-soft)',
+              color: on ? '#fff' : 'var(--accent)',
+              cursor: 'pointer', fontWeight: 600,
+            }}>{p === 'all' ? 'すべて' : p}</button>
+          );
+        })}
       </div>
-      <ul style={{ listStyle: 'none', margin: 0, padding: 0, fontSize: 13 }}>
+      <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
         {filtered.map(e => {
           const ok = accessible(e.id);
           const sel = selected === e.id;
           return (
-            <li key={e.id} style={{ marginBottom: 2 }}>
+            <li key={e.id} style={{ marginBottom: 3 }}>
               <button
                 onClick={() => ok && onSelect(e.id)}
                 disabled={!ok}
-                title={ok ? e.title : '未解錠'}
+                title={ok ? e.title : 'コード未入力'}
                 style={{
                   width: '100%', textAlign: 'left',
-                  padding: '6px 8px', borderRadius: 4, border: 0,
-                  background: sel ? '#1e3a8a' : 'transparent',
-                  color: ok ? '#e2e8f0' : '#475569',
+                  padding: '8px 10px', borderRadius: 8, border: 'none',
+                  background: sel ? 'var(--highlight)' : 'transparent',
+                  color: ok ? 'var(--text)' : 'var(--muted)',
                   cursor: ok ? 'pointer' : 'not-allowed',
-                  fontSize: 12, lineHeight: 1.45,
+                  fontSize: 12.5, lineHeight: 1.5,
+                  fontFamily: 'inherit',
                 }}
               >
                 {!ok && <span style={{ marginRight: 4 }}>🔒</span>}
-                <span style={{ opacity: 0.6, marginRight: 6 }}>{String(e.id).padStart(3, '0')}</span>
+                <span style={{ color: 'var(--accent)', marginRight: 8, fontFamily: 'ui-monospace, monospace', fontSize: 11 }}>
+                  {String(e.id).padStart(3, '0')}
+                </span>
                 {e.title.replace(/^KOI-\d{3}\s/, '')}
               </button>
             </li>
@@ -494,19 +502,18 @@ function MobileNav({ items, selected, onSelect, isMaster, unlocked, open, setOpe
       <button
         onClick={() => setOpen(true)}
         style={{
-          position: 'fixed', top: 8, left: 8, zIndex: 50,
-          padding: '6px 10px', borderRadius: 6, border: '1px solid #334155',
-          background: '#0f172a', color: '#e2e8f0', fontSize: 14, cursor: 'pointer',
+          position: 'fixed', top: 10, left: 10, zIndex: 50,
+          padding: '7px 12px', borderRadius: 8, border: '1px solid var(--accent)',
+          background: 'var(--accent-soft)', color: 'var(--accent)',
+          fontSize: 14, cursor: 'pointer', fontWeight: 700,
         }}
-      >☰</button>
+      >☰ 目次</button>
       {open && (
         <div
           onClick={() => setOpen(false)}
-          style={{
-            position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 60,
-          }}
+          style={{ position: 'fixed', inset: 0, background: 'rgba(20,15,10,0.4)', zIndex: 60 }}
         >
-          <div onClick={e => e.stopPropagation()} style={{ width: 300, height: '100vh' }}>
+          <div onClick={e => e.stopPropagation()} style={{ width: 280, height: '100vh' }}>
             <Sidebar items={items} selected={selected}
               onSelect={(id) => { onSelect(id); setOpen(false); }}
               isMaster={isMaster} unlocked={unlocked} />
@@ -526,7 +533,7 @@ export default function App({ unlocked = new Set(), isMaster = false, onAddCode 
   const isMobile = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: '#0f172a', color: '#e2e8f0' }}>
+    <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg)', color: 'var(--text)' }}>
       {!isMobile && (
         <Sidebar items={appIndex} selected={selected} onSelect={setSelected}
           isMaster={isMaster} unlocked={unlocked} />
@@ -536,31 +543,39 @@ export default function App({ unlocked = new Set(), isMaster = false, onAddCode 
           isMaster={isMaster} unlocked={unlocked} open={mobileOpen} setOpen={setMobileOpen} />
       )}
 
-      <main style={{ flex: 1, padding: 24, paddingTop: isMobile ? 56 : 24, overflow: 'auto' }}>
+      <main style={{ flex: 1, padding: '24px 20px', paddingTop: isMobile ? 64 : 24, overflow: 'auto' }}>
         <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex',
-                      justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <div style={{ fontSize: 12, opacity: 0.5 }}>
-            {isMaster ? 'マスター解錠中: 全200ページ閲覧可' :
+                      justifyContent: 'space-between', alignItems: 'center',
+                      marginBottom: 18, gap: 8, flexWrap: 'wrap' }}>
+          <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>
+            {isMaster ? 'マスター解錠中 · 全200ページ' :
              `解錠中: ${[...unlocked].filter(x => x !== 'index').length} ページ${unlocked.has('index') ? ' + 目次' : ''}`}
           </div>
           <button onClick={onAddCode} style={{
-            padding: '4px 10px', borderRadius: 6, border: '1px solid #334155',
-            background: '#0f172a', color: '#94a3b8', cursor: 'pointer', fontSize: 11,
+            padding: '5px 12px', borderRadius: 6, border: '1px solid var(--accent)',
+            background: 'var(--accent-soft)', color: 'var(--accent)',
+            cursor: 'pointer', fontSize: 11, fontWeight: 700,
           }}>＋ コード追加</button>
         </div>
 
         {accessible
           ? renderPage(selected)
           : (
-            <div style={{ maxWidth: 720, margin: '0 auto', padding: 32, textAlign: 'center', opacity: 0.7 }}>
-              <h2 style={{ fontSize: 20, marginBottom: 12 }}>このページはまだロックされています</h2>
-              <p style={{ fontSize: 13 }}>
-                対応する KOI-XXX-XXXX の個別コード、または KOI-MASTER-XXXXXX のマスターコードを入力してください。
+            <div style={{
+              maxWidth: 560, margin: '40px auto', padding: '28px 24px', textAlign: 'center',
+              background: 'var(--card)', borderRadius: 16,
+            }}>
+              <div style={{ fontSize: 32, marginBottom: 8 }}>🔒</div>
+              <h2 style={{ fontSize: 18, marginBottom: 10, color: 'var(--text)' }}>このページはまだ閉じています</h2>
+              <p style={{ fontSize: 13, color: 'var(--text-soft)', lineHeight: 1.8 }}>
+                対応する <code style={{ background: '#fff', padding: '2px 6px', borderRadius: 4 }}>KOI-XXX-XXXX</code> の個別コード、または
+                <br /><code style={{ background: '#fff', padding: '2px 6px', borderRadius: 4 }}>KOI-MASTER-XXXXXX</code> のマスターコードを入れてください。
               </p>
               <button onClick={onAddCode} style={{
-                marginTop: 16, padding: '10px 16px', borderRadius: 8, border: 0,
-                background: '#3b82f6', color: '#fff', cursor: 'pointer', fontSize: 14,
-              }}>コード入力に戻る</button>
+                marginTop: 18, padding: '11px 18px', borderRadius: 10, border: 0,
+                background: 'var(--accent)', color: '#fff', cursor: 'pointer',
+                fontSize: 14, fontWeight: 600,
+              }}>コード入力へ</button>
             </div>
           )
         }

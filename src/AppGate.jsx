@@ -4,11 +4,11 @@ import { masterHash, indexHash, pageHashes } from './codeHashes.js';
 
 /**
  * AppGate
- * Two-tier access control:
- *   - Master code (KOI-MASTER-XXXXXX) -> unlocks ALL 200 pages + index
- *   - Index code  (KOI-INDEX-XXXXXX)  -> unlocks the table of contents only
- *   - Per-page code (KOI-NNN-XXXX)    -> unlocks only that page
- * Unlock state is persisted in sessionStorage as a Set of "*", "index", or page numbers.
+ * Three-tier access control:
+ *   - Master code  (KOI-MASTER-XXXXXX) -> unlocks ALL 200 pages + index
+ *   - Index code   (KOI-INDEX-XXXXXX)  -> unlocks the table of contents only
+ *   - Per-page (KOI-NNN-XXXX)          -> unlocks only that page
+ * Unlock state is persisted in sessionStorage.
  */
 
 const STORAGE_KEY = 'KOI_UNLOCKED_V2';
@@ -38,7 +38,7 @@ export default function AppGate() {
   const [unlocked, setUnlocked] = useState(() => loadUnlocked());
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
-  const [info,  setInfo]  = useState('');
+  const [info, setInfo] = useState('');
 
   useEffect(() => { saveUnlocked(unlocked); }, [unlocked]);
 
@@ -50,13 +50,13 @@ export default function AppGate() {
 
     if (h === masterHash) {
       setUnlocked(new Set(['*']));
-      setInfo('マスターコード受理: 全ページ解錠');
+      setInfo('マスターコードを受け取りました。全ページが開きます。');
       setCode('');
       return;
     }
     if (h === indexHash) {
       setUnlocked(prev => new Set([...prev, 'index']));
-      setInfo('インデックス解錠: 目次のみ閲覧可');
+      setInfo('目次が開きました。');
       setCode('');
       return;
     }
@@ -64,11 +64,11 @@ export default function AppGate() {
     if (idx >= 0) {
       const pageNo = idx + 1;
       setUnlocked(prev => new Set([...prev, String(pageNo)]));
-      setInfo('ページ KOI-' + String(pageNo).padStart(3, '0') + ' を解錠しました');
+      setInfo('KOI-' + String(pageNo).padStart(3, '0') + ' が開きました。');
       setCode('');
       return;
     }
-    setError('コードが一致しません');
+    setError('このコードでは開けないようです。スペルをご確認ください。');
   }
 
   const hasAny = unlocked.size > 0;
@@ -79,46 +79,61 @@ export default function AppGate() {
       <App
         unlocked={unlocked}
         isMaster={isMaster}
-        onAddCode={() => setUnlocked(new Set())}
+        onAddCode={() => { setUnlocked(new Set()); setError(''); setInfo(''); }}
       />
     );
   }
 
   return (
     <div style={{
-      padding: 32, maxWidth: 480, margin: '0 auto', minHeight: '100vh',
+      padding: '32px 24px', maxWidth: 460, margin: '0 auto', minHeight: '100vh',
       display: 'flex', flexDirection: 'column', justifyContent: 'center',
     }}>
-      <h1 style={{ fontSize: 26, marginBottom: 8 }}>koi-suite</h1>
-      <p style={{ opacity: 0.65, marginBottom: 20, fontSize: 13, lineHeight: 1.7 }}>
-        恋愛シリーズ 200ページ。<br />
-        マスターコード(全解錠) / 個別コード(対象ページのみ) / インデックスコード(目次のみ) のいずれかをご入力ください。
+      <div style={{ fontSize: 12, letterSpacing: 2, color: 'var(--accent)', marginBottom: 6 }}>KOI-SUITE</div>
+      <h1 style={{ fontSize: 28, margin: '0 0 10px', fontWeight: 700, color: 'var(--text)' }}>
+        恋のためのワーク 200
+      </h1>
+      <p style={{ color: 'var(--text-soft)', marginBottom: 24, fontSize: 14, lineHeight: 1.8 }}>
+        出会い、関係づくり、すれ違い、別れ、そして次の自分へ。<br />
+        全 200 ページを、あなたのいまに合わせて読み解くシリーズです。
       </p>
+
+      <label style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>アクセスコード</label>
       <input
         value={code}
         onChange={e => setCode(e.target.value)}
         onKeyDown={e => { if (e.key === 'Enter') tryUnlock(); }}
         placeholder="例: KOI-MASTER-XXXXXX / KOI-001-XXXX"
         style={{
-          width: '100%', padding: 12, fontSize: 16, borderRadius: 8,
-          border: '1px solid #334155', background: '#1e293b', color: '#e2e8f0',
-          boxSizing: 'border-box',
+          width: '100%', padding: '14px 16px', fontSize: 15, borderRadius: 12,
+          border: '1px solid var(--line)', background: '#fff', color: 'var(--text)',
+          outline: 'none',
         }}
       />
       <button
         onClick={tryUnlock}
         style={{
-          marginTop: 12, padding: '12px 16px', fontSize: 16, borderRadius: 8,
-          border: 0, background: '#3b82f6', color: '#fff', cursor: 'pointer', fontWeight: 600,
+          marginTop: 14, padding: '14px 18px', fontSize: 15, borderRadius: 12,
+          border: 'none', background: 'var(--accent)', color: '#fff',
+          cursor: 'pointer', fontWeight: 600, letterSpacing: 1,
         }}
       >
-        Unlock
+        開く
       </button>
-      {error && <p style={{ color: '#f87171', marginTop: 12, fontSize: 13 }}>{error}</p>}
-      {info  && <p style={{ color: '#34d399', marginTop: 12, fontSize: 13 }}>{info}</p>}
-      <p style={{ marginTop: 28, fontSize: 11, opacity: 0.45, lineHeight: 1.6 }}>
-        コードはセッションストレージにのみ保持され、サーバーには送信されません。
-        ブラウザを閉じるとロックに戻ります。
+      {error && <p style={{ color: '#b54a3b', marginTop: 14, fontSize: 13 }}>{error}</p>}
+      {info  && <p style={{ color: 'var(--accent-strong)', marginTop: 14, fontSize: 13 }}>{info}</p>}
+
+      <div style={{
+        marginTop: 28, padding: '14px 16px', background: 'var(--card)', borderRadius: 12,
+        fontSize: 12, lineHeight: 1.8, color: 'var(--text-soft)',
+      }}>
+        <strong style={{ color: 'var(--accent)' }}>3種類のコード</strong><br />
+        ・<b>マスター</b>: 200ページすべてが開きます<br />
+        ・<b>個別</b>: そのページだけが開きます<br />
+        ・<b>インデックス</b>: 目次だけが見られます
+      </div>
+      <p style={{ marginTop: 18, fontSize: 11, color: 'var(--muted)', lineHeight: 1.7 }}>
+        コードはこのブラウザのセッション内にだけ保持され、サーバーには送信されません。タブを閉じると再びロックに戻ります。
       </p>
     </div>
   );
